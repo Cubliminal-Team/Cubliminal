@@ -8,7 +8,6 @@ import net.ludocrypt.limlib.api.world.NbtPlacerUtil;
 import net.ludocrypt.limlib.api.world.chunk.AbstractNbtChunkGenerator;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
-import net.minecraft.block.Blocks;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.block.entity.LootableContainerBlockEntity;
 import net.minecraft.loot.LootTable;
@@ -65,8 +64,6 @@ public abstract class BackroomsChunkGenerator extends AbstractNbtChunkGenerator 
 
     @Override
     protected void modifyStructure(ChunkRegion region, BlockPos pos, BlockState state, Optional<NbtCompound> blockEntityNbt, int update) {
-        if (state.isAir()) return;
-
         if (state.hasBlockEntity() && blockEntityNbt.isPresent()) {
             region.setBlockState(pos, state, update, Block.NOTIFY_LISTENERS);
             BlockEntity blockEntity = region.getBlockEntity(pos);
@@ -76,10 +73,9 @@ public abstract class BackroomsChunkGenerator extends AbstractNbtChunkGenerator 
                     lootTable.setLootTable(this.getContainerLootTable(lootTable), region.getSeed() + LimlibHelper.blockSeed(pos));
                 }
             }
-
         } else {
             Chunk chunk = region.getChunk(pos);
-            chunk.setBlockState(pos, state.isOf(Blocks.BARRIER) ? Blocks.AIR.getDefaultState() : state, false);
+            chunk.setBlockState(pos, state, false);
         }
     }
 
