@@ -42,11 +42,10 @@ public class CubliminalSounds implements Initer {
 	public static final RegistryEntry.Reference<SoundEvent> SHORT_CIRCUIT = registerReference("block.short_circuit");
 	public static final RegistryEntry.Reference<SoundEvent> BLUE_HORIZON = registerReference("music.blue_horizon");
 
-	public static final SoundEvent PAPER_BREAK = register("block.paper_break");
-	public static final SoundEvent PAPER_STEP = register("block.paper_step");
+	public static final SoundEvent PAPER_CRUMPLE = register("block.paper_crumple");
 	public static final SoundEvent PAPER_PLACE = register("block.paper_place");
-	public static final SoundEvent PAPER_HIT = register("block.paper_hit");
-	public static final SoundEvent PAPER_FALL = register("block.paper_fall");
+
+	public static final SoundEvent COMPUTER_CRACKING = register("block.computer_cracking");
 
 
 	/**

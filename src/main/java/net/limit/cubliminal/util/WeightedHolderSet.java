@@ -2,6 +2,7 @@ package net.limit.cubliminal.util;
 
 import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
+import net.limit.cubliminal.Cubliminal;
 import net.minecraft.util.math.random.Random;
 
 import java.util.ArrayList;
@@ -30,7 +31,7 @@ public class WeightedHolderSet<T> {
 
     public static float validateWeight(float weight) {
         if (weight < 0) {
-            throw new IllegalArgumentException("Weight must be a number greater than 0");
+            Cubliminal.LOGGER.error("Weight must be a number greater than 0");
         }
         return weight;
     }

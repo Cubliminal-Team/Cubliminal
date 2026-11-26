@@ -50,7 +50,7 @@ public class ComponentBuilder {
     }
 
     public ComponentBuilder add(String templateName) {
-        this.templates.add(0.0f, templateName);
+        this.templates.add(1.0f, templateName);
         return this;
     }
 

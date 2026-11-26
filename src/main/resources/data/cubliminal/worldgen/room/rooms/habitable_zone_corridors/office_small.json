@@ -1,0 +1,19 @@
+{
+  "components": [
+    {
+      "pos": [
+        0,
+        0
+      ],
+      "size_x": 1,
+      "size_z": 1,
+      "templates": {
+        "room:corridors/office_0": 1.0
+      }
+    }
+  ],
+  "size_x": 1,
+  "size_z": 1,
+  "doors": "e_1",
+  "type": "cubliminal:composite"
+}

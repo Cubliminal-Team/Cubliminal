@@ -1,13 +1,13 @@
 {
-  "spacing": 1.0,
+  "spacing": 0.3,
   "rooms": [
     {
-      "name": "habitable_zone_corridors/bookshelf",
-      "weight": 0.2
+      "name": "habitable_zone_corridors/tent_small",
+      "weight": 0.25
     },
     {
-      "name": "habitable_zone_corridors/tent_small",
-      "weight": 0.5
+      "name": "habitable_zone_corridors/office_small",
+      "weight": 0.25
     }
   ]
 }

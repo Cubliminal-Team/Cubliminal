@@ -5,35 +5,29 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.limit.cubliminal.block.custom.template.BlockVariantHolder;
 import net.limit.cubliminal.init.CubliminalBiomes;
-import net.limit.cubliminal.init.CubliminalBlocks;
 import net.limit.cubliminal.access.ChunkAccessor;
 import net.limit.cubliminal.level.Level;
 import net.limit.cubliminal.level.LevelWithMaze;
 import net.limit.cubliminal.level.Levels;
 import net.limit.cubliminal.world.biome.source.LevelOneBiomeSource;
 import net.limit.cubliminal.world.maze.*;
-import net.limit.cubliminal.world.placement.PoissonDiskSampler;
+import net.limit.cubliminal.world.placement.DensitySampler;
+import net.limit.cubliminal.world.maze.TestMazeRegion;
 import net.ludocrypt.limlib.api.world.LimlibHelper;
 import net.ludocrypt.limlib.api.world.Manipulation;
 import net.ludocrypt.limlib.api.world.NbtGroup;
-import net.ludocrypt.limlib.api.world.chunk.AbstractNbtChunkGenerator;
 import net.ludocrypt.limlib.api.world.maze.*;
 import net.ludocrypt.limlib.api.world.maze.MazeComponent.*;
 import net.minecraft.block.*;
-import net.minecraft.block.entity.LootableContainerBlockEntity;
-import net.minecraft.loot.LootTable;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.util.Util;
-import net.minecraft.util.collection.BoundedRegionArray;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.random.Random;
 import net.minecraft.world.ChunkRegion;
 import net.minecraft.world.StructureWorldAccess;
 import net.minecraft.world.biome.Biome;
-import net.minecraft.world.chunk.AbstractChunkHolder;
 import net.minecraft.world.chunk.Chunk;
-import net.minecraft.world.chunk.ChunkGenerationContext;
 import net.minecraft.world.gen.StructureAccessor;
 import net.minecraft.world.gen.chunk.Blender;
 import net.minecraft.world.gen.chunk.ChunkGenerator;
@@ -42,53 +36,37 @@ import net.minecraft.world.gen.noise.NoiseConfig;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
 
-public class LevelOneChunkGenerator extends AbstractNbtChunkGenerator implements BackroomsLevel {
+public class LevelOneChunkGenerator extends BackroomsChunkGenerator {
 	public static final MapCodec<LevelOneChunkGenerator> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 			LevelOneBiomeSource.CODEC.fieldOf("biome_source").stable().forGetter(chunkGenerator -> chunkGenerator.biomeSource),
 			NbtGroup.CODEC.fieldOf("group").stable().forGetter(chunkGenerator -> chunkGenerator.nbtGroup)
 	).apply(instance, instance.stable(LevelOneChunkGenerator::new)));
 
 	private final LevelOneBiomeSource biomeSource;
-	private final MazeRegionGenerator<LevelOneMaze, LevelOneMazeRegion> mazeGenerator;
-    private final PoissonDiskSampler poissonDiskSampler;
+	public final MazeRegionGenerator<TestMaze, TestMazeRegion> testMazeGenerator;
+	public final DensitySampler densitySampler;
 	private final LevelWithMaze level;
 	private final int spacingX;
 	private final int layerHeight;
 	private final int spacingZ;
 	private final int layerCount;
 
-    public LevelOneChunkGenerator(LevelOneBiomeSource biomeSource, NbtGroup group) {
+	public LevelOneChunkGenerator(LevelOneBiomeSource biomeSource, NbtGroup group) {
 		super(biomeSource, group);
 		this.biomeSource = biomeSource;
 		this.level = Levels.LEVEL_1;
-        this.mazeGenerator = MazeRegionGenerator.create(level);
+		this.testMazeGenerator = MazeRegionGenerator.create(level);
 		this.spacingX = level.spacing_x;
 		this.layerHeight = level.layer_height;
 		this.spacingZ = level.spacing_z;
 		this.layerCount = level.layer_count;
-		this.poissonDiskSampler = new PoissonDiskSampler(level.maze_size_x, level.maze_size_z, 30);
+		this.densitySampler = new DensitySampler(level.maze_size_x, level.maze_size_z);
 	}
 
 	public static NbtGroup createGroup() {
 		return NbtGroup.Builder
 				.create(Levels.LEVEL_1.name)
-				.with("corridor_dark", "corridor_dark_i", "corridor_dark_l", "corridor_dark_f", "corridor_dark_t", "corridor_dark_n")
-				.with("corridor_i_normal", 1, 5)
-				.with("corridor_i_variated", "fire_alarm", "open_1", "open_2", "pipes", "room_1", "room_2", "wall_1", "wall_2",
-						"remains_1", "remains_2", "remains_3", "remains_4", "remains_5", "remains_6", "remains_7",
-						"smoke_detector_1", "smoke_detector_2", "tent_1", "tent_2", "tent_3", "tent_4", "window_1", "window_2")
-				.with("corridor_l_normal", 1, 5)
-				.with("corridor_l_variated", "remains_1", "remains_2", "remains_3", "remains_4", "remains_5", "remains_6", "remains_7", "remains_8", "remains_9", "remains_10", "remains_11", "remains_12", "remains_13", "remains_14", "remains_15")
-				.with("corridor_f_normal", 1, 5)
-				.with("corridor_f_variated", "remains_1", "remains_2", "remains_3", "remains_4", "remains_5", "remains_6", "remains_7")
-				.with("corridor_t_normal", 1, 5)
-				.with("corridor_t_variated", "remains_1", "remains_2", "remains_3", "remains_4", "remains_5", "remains_6", "remains_7")
-				.with("corridor_n_normal", 1, 5)
-				.with("corridor_n_variated", "remains_1", "remains_2", "remains_3", "remains_4", "remains_5", "remains_6", "remains_7")
-				.with("corridor_door", "corridor_door_i", "corridor_door_l", "corridor_door_f", "corridor_door_t", "corridor_door_n")
 				.with("f", "aquila_sector_f")
-				.with("i_aquila", "normal", "doorway", "door", "corridor", "pipes", "sludge", "painting", "maintenance_on", "maintenance_off",
-						"damaged_1", "damaged_2", "high_1", "no_lights", "sus_door_1", "fire_alarm_button", "fuse_box", "column_1", "column_2")
 				.with("l", "aquila_sector_l")
 				.with("n", "aquila_sector_n")
 				.with("t", "aquila_sector_t")
@@ -102,7 +80,10 @@ public class LevelOneChunkGenerator extends AbstractNbtChunkGenerator implements
 				.with("c_n_f", 1, 15)
 				.with("c_n_t", 1, 15)
 				.with("c_n_n", 1, 15)
-				.with("room/corridors", "bookshelf_0", "bookshelf_1", "bookshelf_2", "tent_cauldrons", "tent_cyan", "tent_gray", "tent_smoker")
+				.with("empty", "empty")
+				.with("marker", "outskirt", "placement_attempt", "dummy", "empty")
+				.with("room/corridors", "bookshelf_0", "bookshelf_1", "bookshelf_2", "tent_cauldrons", "tent_cyan", "tent_gray", "tent_smoker", "office_0")
+				.with("test", "big", "medium", "small")
 				.build();
 	}
 
@@ -111,16 +92,16 @@ public class LevelOneChunkGenerator extends AbstractNbtChunkGenerator implements
 		return CODEC;
 	}
 
-	public LevelOneMazeRegion createRegion(ChunkRegion region, BlockPos regionPos, int mazeSizeX, int mazeSizeZ, Random random) {
-        LevelOneMazeRegion mazeRegion = new LevelOneMazeRegion(layerHeight, layerCount);
+	public TestMazeRegion testCreateRegion(ChunkRegion region, BlockPos regionPos, int mazeSizeX, int mazeSizeZ, Random random) {
+		TestMazeRegion mazeRegion = new TestMazeRegion(layerHeight, layerCount);
 		mazeRegion.generateMazes(
-				biomeSource, poissonDiskSampler, region, regionPos, mazeSizeX, layerCount,
-				mazeSizeZ, spacingX, spacingZ, level.maze_seed_modifier, random
+				biomeSource, densitySampler, regionPos, mazeSizeX, layerCount,
+				mazeSizeZ, spacingX, layerHeight, spacingZ, level.maze_seed_modifier + region.getSeed()
 		);
 		return mazeRegion;
 	}
 
-	public void decorateMaze(ChunkRegion region, LevelOneMaze maze, BlockPos mazePos, CellState cellState, BlockPos cellPos, Random random) {
+	public void testDecorateMaze(ChunkRegion region, TestMaze maze, BlockPos mazePos, CellState cellState, BlockPos cellPos, Random random) {
 		BlockPos placementPos = cellPos.up();
 		if (cellState instanceof SpecialCellState special) {
 			special.decorate(manipulation -> generateNbt(region, placementPos, special.nbtId(nbtGroup, random), manipulation));
@@ -130,29 +111,7 @@ public class LevelOneChunkGenerator extends AbstractNbtChunkGenerator implements
 			if (type != MazePiece.E) {
 				RegistryKey<Biome> biome = biomeSource.calcBiome(placementPos).getKey().orElseThrow();
 				if (biome.equals(CubliminalBiomes.HABITABLE_CORRIDORS_BIOME)) {
-					//generateNbt(region, placementPos, nbtGroup.pick("c_n_" + type.getAsLetter(), random), piece.getSecond());
-					/*
-					float r = random.nextFloat();
-					if (r > 0.3) {
-						generateNbt(region, placementPos, nbtGroup.pick("corridor_" + type.getAsLetter() + "_normal", random), piece.getSecond());
-					} else if (r > 0.12) {
-						generateNbt(region, placementPos, nbtGroup.nbtId("corridor_door", "corridor_door_" + type.getAsLetter()), piece.getSecond());
-					} else if (r > 0.8) {
-						generateNbt(region, placementPos, nbtGroup.nbtId("corridor_dark", "corridor_dark_" + type.getAsLetter()), piece.getSecond());
-					} else {
-						generateNbt(region, placementPos, nbtGroup.pick("corridor_" + type.getAsLetter() + "_variated", random), piece.getSecond());
-					}
-					 */
-				} else {
-					if (true) return;
-					if (type == MazePiece.I) {
-						generateNbt(region, placementPos, random.nextFloat() < 0.1
-										? this.nbtGroup.pick("i_aquila", random)
-										: this.nbtGroup.nbtId("i_aquila", "normal"),
-								piece.getSecond());
-					} else {
-						generateNbt(region, placementPos, this.nbtGroup.pick(piece.getFirst().getAsLetter(), random), piece.getSecond());
-					}
+					generateNbt(region, placementPos, nbtGroup.pick("c_n_" + type.getAsLetter(), random), piece.getSecond());
 				}
 			}
 		}
@@ -160,6 +119,7 @@ public class LevelOneChunkGenerator extends AbstractNbtChunkGenerator implements
 
 	@Override
 	public void buildSurface(ChunkRegion region, StructureAccessor structureManager, NoiseConfig randomState, Chunk chunk) {
+		if (true) return;
 		BlockPos startPos = chunk.getPos().getStartPos();
 		int startX = startPos.getX();
 		int startY = startPos.getY();
@@ -181,20 +141,12 @@ public class LevelOneChunkGenerator extends AbstractNbtChunkGenerator implements
 
 	@Override
 	public void generateFeatures(StructureWorldAccess world, Chunk chunk, StructureAccessor structureAccessor) {
-
 		BlockPos startPos = chunk.getPos().getStartPos();
-		this.mazeGenerator.generateMazeRegion(startPos, (ChunkRegion) world, layerCount, this::createRegion, this::decorateMaze);
-
+		this.testMazeGenerator.generateMazeRegion(startPos, (ChunkRegion) world, layerCount, this::testCreateRegion, this::testDecorateMaze);
 		super.generateFeatures(world, chunk, structureAccessor);
 	}
 
-	@Override
-	public CompletableFuture<Chunk> populateNoise(ChunkRegion region, ChunkGenerationContext context,
-												  BoundedRegionArray<AbstractChunkHolder> chunks, Chunk chunk) {
-		return CompletableFuture.completedFuture(chunk);
-	}
-
-	@Override
+    @Override
 	public CompletableFuture<Chunk> populateBiomes(NoiseConfig noiseConfig, Blender blender, StructureAccessor structureAccessor, Chunk chunk) {
 		return CompletableFuture.supplyAsync(() -> {
 			((ChunkAccessor) chunk).cubliminal$sectionPopulateBiomes(this.biomeSource);
@@ -204,37 +156,15 @@ public class LevelOneChunkGenerator extends AbstractNbtChunkGenerator implements
 
 	@Override
 	protected void modifyStructure(ChunkRegion region, BlockPos pos, BlockState state, Optional<NbtCompound> blockEntityNbt, int update) {
-		if (state.isAir()) return;
-
 		super.modifyStructure(region, pos, state, blockEntityNbt, update);
-
 		if (state.getBlock() instanceof BlockVariantHolder holder) {
 			holder.changeToVariant(region, state, pos);
-		} else if (state.isOf(CubliminalBlocks.CRACKED_WHITE_BRICKS)) {
-			if (blockSeed(region, pos).nextFloat() > 0.4) {
-				region.setBlockState(pos, CubliminalBlocks.WHITE_BRICKS.getDefaultState(), Block.FORCE_STATE);
-			}
-		} else if (state.isOf(CubliminalBlocks.WET_GRAY_ASPHALT)) {
-			if (blockSeed(region, pos).nextFloat() > 0.3) {
-				region.setBlockState(pos, CubliminalBlocks.GRAY_ASPHALT.getDefaultState(), Block.FORCE_STATE);
-			}
-		} else if (state.isOf(CubliminalBlocks.WOODEN_PLANK)) {
-			if (blockSeed(region, pos).nextFloat() > 0.5) {
-				region.setBlockState(pos, Blocks.AIR.getDefaultState(), Block.FORCE_STATE);
-			}
-		} else if (state.isOf(Blocks.CRIMSON_TRAPDOOR)) {
-			region.setBlockState(pos, Blocks.AIR.getDefaultState(), Block.FORCE_STATE);
 		}
 	}
 
 	@Override
-	protected RegistryKey<LootTable> getContainerLootTable(LootableContainerBlockEntity container) {
-		return container.getLootTable();
-	}
-
-	@Override
 	public int getPlacementRadius() {
-		return 6;
+		return 2;
 	}
 
 	@Override
@@ -245,10 +175,6 @@ public class LevelOneChunkGenerator extends AbstractNbtChunkGenerator implements
 	@Override
 	public int getWorldHeight() {
 		return this.level.world_height;
-	}
-
-	@Override
-	public void appendDebugHudText(List<String> text, NoiseConfig noiseConfig, BlockPos pos) {
 	}
 
 	@Override

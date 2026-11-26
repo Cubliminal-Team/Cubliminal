@@ -21,6 +21,8 @@ public class CubliminalItems implements Initer {
 
     public static final Item CRIMSON_WALLPAPER = register("crimson_wallpaper", Item::new, new Item.Settings());
 
+    public static final Item PLASTIC_SCRAP = register("plastic_scrap", Item::new, new Item.Settings());
+
     public static final Item NAILED_BAT = registerTool("nailed_bat", SwordItem::new,
             ToolMaterial.IRON,
             1.0f + ToolMaterial.IRON.attackDamageBonus(),

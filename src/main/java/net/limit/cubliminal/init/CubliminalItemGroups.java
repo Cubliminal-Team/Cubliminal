@@ -19,7 +19,6 @@ public class CubliminalItemGroups implements Initer {
     public static final ItemGroup BACKROOMS_GROUP = Registry.register(Registries.ITEM_GROUP, Cubliminal.id("backrooms"),
             FabricItemGroup.builder().displayName(Text.translatable("itemgroup.Backrooms"))
                     .icon(() -> new ItemStack(CubliminalBlocks.YELLOW_WALLPAPERS)).entries((displayContext, entries) -> {
-
                         entries.add(CubliminalItems.YELLOW_WALLPAPER);
                         entries.add(CubliminalItems.CRIMSON_WALLPAPER);
                         entries.add(CubliminalBlocks.YELLOW_WALLPAPERS);
@@ -60,8 +59,6 @@ public class CubliminalItemGroups implements Initer {
                         entries.add(CubliminalBlocks.CORRUGATED_STEEL);
                         entries.add(CubliminalBlocks.VERTICAL_LIGHT_TUBE);
                         entries.add(CubliminalBlocks.FUSED_VERTICAL_LIGHT_TUBE);
-                        //entries.add(CubliminalBlocks.HANGING_FLUORESCENT_LIGHTS);
-                        //entries.add(CubliminalBlocks.FUSED_HANGING_FLUORESCENT_LIGHTS);
                         entries.add(CubliminalBlocks.WALL_LIGHT_BULB);
                         entries.add(CubliminalBlocks.FUSED_WALL_LIGHT_BULB);
                         entries.add(CubliminalBlocks.LARGE_HANGING_LAMP);
@@ -89,7 +86,7 @@ public class CubliminalItemGroups implements Initer {
                         entries.add(CubliminalBlocks.MOLD);
                         entries.add(CubliminalBlocks.MOLD_SPROUTS);
 						entries.add(CubliminalBlocks.SMOKE_DETECTOR);
-						entries.add(CubliminalBlocks.SOCKET);
+						entries.add(CubliminalBlocks.BLOCK_WITH_SOCKET);
                         entries.add(CubliminalBlocks.COMPUTER);
                         entries.add(CubliminalBlocks.JUMBLED_DOCUMENTS);
                         entries.add(CubliminalBlocks.WRITTEN_DOCUMENT);
@@ -107,6 +104,7 @@ public class CubliminalItemGroups implements Initer {
                         entries.add(CubliminalBlocks.WOODEN_CRATE);
                         entries.add(CubliminalItems.NAILED_BAT);
                         entries.add(CubliminalItems.SILVER_INGOT);
+                        entries.add(CubliminalItems.PLASTIC_SCRAP);
                         entries.add(CubliminalBlocks.FLUX_CAPACITOR);
                         entries.add(CubliminalItems.SMILER_SPAWN_EGG);
                     }).build());

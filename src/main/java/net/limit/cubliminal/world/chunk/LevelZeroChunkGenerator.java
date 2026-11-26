@@ -2,7 +2,6 @@ package net.limit.cubliminal.world.chunk;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.limit.cubliminal.Cubliminal;
 import net.limit.cubliminal.block.custom.template.BlockVariantHolder;
 import net.limit.cubliminal.init.CubliminalBiomes;
 import net.limit.cubliminal.init.CubliminalBlocks;
@@ -13,19 +12,14 @@ import net.limit.cubliminal.world.biome.source.SimplexBiomeSource;
 import net.ludocrypt.limlib.api.world.LimlibHelper;
 import net.ludocrypt.limlib.api.world.Manipulation;
 import net.ludocrypt.limlib.api.world.NbtGroup;
-import net.ludocrypt.limlib.api.world.chunk.AbstractNbtChunkGenerator;
 import net.minecraft.block.*;
-import net.minecraft.block.entity.LootableContainerBlockEntity;
-import net.minecraft.loot.LootTable;
 import net.minecraft.nbt.NbtCompound;
-import net.minecraft.registry.RegistryKey;
-import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.util.Util;
-import net.minecraft.util.collection.BoundedRegionArray;
 import net.minecraft.util.math.*;
 import net.minecraft.util.math.random.Random;
 import net.minecraft.world.ChunkRegion;
+import net.minecraft.world.StructureWorldAccess;
 import net.minecraft.world.biome.Biome;
 import net.minecraft.world.biome.GenerationSettings;
 import net.minecraft.world.chunk.*;
@@ -37,7 +31,7 @@ import net.minecraft.world.gen.noise.NoiseConfig;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
 
-public class LevelZeroChunkGenerator extends AbstractNbtChunkGenerator implements BackroomsLevel {
+public class LevelZeroChunkGenerator extends BackroomsChunkGenerator {
 	public static final MapCodec<LevelZeroChunkGenerator> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 			SimplexBiomeSource.CODEC.codec().fieldOf("biome_source").stable().forGetter(chunkGenerator -> chunkGenerator.biomeSource),
 			NbtGroup.CODEC.fieldOf("group").stable().forGetter(chunkGenerator -> chunkGenerator.nbtGroup)
@@ -137,13 +131,14 @@ public class LevelZeroChunkGenerator extends AbstractNbtChunkGenerator implement
 	}
 
 	@Override
-	public CompletableFuture<Chunk> populateNoise(ChunkRegion region, ChunkGenerationContext context, BoundedRegionArray<AbstractChunkHolder> chunks, Chunk chunk) {
+	public void generateFeatures(StructureWorldAccess world, Chunk chunk, StructureAccessor structureAccessor) {
 		BlockPos startPos = chunk.getPos().getStartPos();
 		final int startX = startPos.getX();
 		final int startY = startPos.getY();
 		final int startZ = startPos.getZ();
 		BlockPos.Mutable mutable = new BlockPos.Mutable();
 
+		ChunkRegion region = (ChunkRegion) world;
 		if (startPos.equals(BlockPos.ZERO)) {
 			mutable.set(startX, startY + layerHeight * layerCount + 1, startZ);
 			generateNbt(region, mutable, nbtGroup.nbtId("manila_room", "manila_room"));
@@ -184,8 +179,7 @@ public class LevelZeroChunkGenerator extends AbstractNbtChunkGenerator implement
 				}
 			}
 		}
-
-		return CompletableFuture.completedFuture(chunk);
+		super.generateFeatures(world, chunk, structureAccessor);
 	}
 
 	@Override
@@ -221,15 +215,6 @@ public class LevelZeroChunkGenerator extends AbstractNbtChunkGenerator implement
 	}
 
 	@Override
-	protected RegistryKey<LootTable> getContainerLootTable(LootableContainerBlockEntity container) {
-		if (container.getLootTable() != null) {
-			return RegistryKey.of(RegistryKeys.LOOT_TABLE, Cubliminal.id("barrels/the_lobby/0"));
-		} else {
-			return null;
-		}
-	}
-
-	@Override
 	public int getPlacementRadius() {
 		return 1;
 	}
@@ -242,10 +227,6 @@ public class LevelZeroChunkGenerator extends AbstractNbtChunkGenerator implement
 	@Override
 	public int getWorldHeight() {
 		return this.getLevel().world_height;
-	}
-
-	@Override
-	public void appendDebugHudText(List<String> text, NoiseConfig noiseConfig, BlockPos pos) {
 	}
 
 	@Override

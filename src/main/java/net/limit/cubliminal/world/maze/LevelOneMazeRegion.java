@@ -57,7 +57,7 @@ public class LevelOneMazeRegion extends MazeRegion<LevelOneMaze> {
 
                 // Cache biome
                 biomeGrid[z * mazeSizeX + x] = biome;
-                if (biome.isIn(CubliminalBiomes.DEEP_LEVEL_ONE)) {
+                if (biome.isIn(CubliminalBiomes.VALID_FOR_ROOMS)) {
                     validRoomPos.add(new Vec2i(x, z));
                 }
 

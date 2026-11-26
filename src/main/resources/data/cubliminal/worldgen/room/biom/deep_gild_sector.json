@@ -1,0 +1,29 @@
+{
+  "spacing": 0.02,
+  "rooms": [
+    {
+      "name": "test/small",
+      "weight": 0.5
+    },
+    {
+      "name": "test/medium",
+      "weight": 0.5
+    },
+    {
+      "name": "test/big",
+      "weight": 0.5
+    },
+    {
+      "name": "test/small_medium",
+      "weight": 0.5
+    },
+    {
+      "name": "test/small_big",
+      "weight": 0.5
+    },
+    {
+      "name": "test/small_medium_big",
+      "weight": 0.5
+    }
+  ]
+}

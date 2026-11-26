@@ -1,0 +1,30 @@
+{
+  "components": [
+    {
+      "pos": [
+        0,
+        0
+      ],
+      "size_x": 1,
+      "size_z": 1,
+      "templates": {
+        "test:small": 1.0
+      }
+    },
+    {
+      "pos": [
+        1,
+        0
+      ],
+      "size_x": 1,
+      "size_z": 2,
+      "templates": {
+        "test:medium": 1.0
+      }
+    }
+  ],
+  "size_x": 2,
+  "size_z": 2,
+  "doors": "e_1",
+  "type": "cubliminal:composite"
+}

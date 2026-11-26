@@ -1,17 +1,17 @@
 {
   "variants": {
-    "facing=west": {
+    "facing=west,computer_state=off": {
       "model": "cubliminal:block/computer",
       "y": -90
     },
-    "facing=north": {
+    "facing=north,computer_state=off": {
       "model": "cubliminal:block/computer"
     },
-    "facing=south": {
+    "facing=south,computer_state=off": {
       "model": "cubliminal:block/computer",
       "y": 180
     },
-    "facing=east": {
+    "facing=east,computer_state=off": {
       "model": "cubliminal:block/computer",
       "y": 90
     }

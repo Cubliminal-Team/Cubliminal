@@ -176,49 +176,37 @@
       }
     ]
   },
-  "block.paper_break": {
+  "block.paper_crumple": {
     "category": "blocks",
     "sounds": [
       {
-        "name": "cubliminal:block/paper/paper_tear"
+        "name": "cubliminal:block/paper/paper_crumple_0"
       }
     ],
-    "subtitle": "subtitle.block.paper_break"
-  },
-  "block.paper_step": {
-    "category": "blocks",
-    "sounds": [
-      {
-        "name": "cubliminal:block/paper/paper_step"
-      }
-    ],
-    "subtitle": "subtitles.block.generic.footsteps"
+    "subtitle": "subtitle.block.paper_crumple"
   },
   "block.paper_place": {
     "category": "blocks",
     "sounds": [
       {
-        "name": "cubliminal:block/paper/paper_place"
+        "name": "cubliminal:block/paper/paper_place_0"
       }
     ],
     "subtitle": "subtitles.block.generic.place"
   },
-  "block.paper_hit": {
+  "block.computer_cracking": {
     "category": "blocks",
     "sounds": [
       {
-        "name": "cubliminal:block/paper/paper_hit"
-      }
-    ],
-    "subtitle": "subtitle.block.paper_hit"
-  },
-  "block.paper_fall": {
-    "category": "blocks",
-    "sounds": [
+        "name": "cubliminal:block/computer/computer_cracking_0"
+      },
       {
-        "name": "cubliminal:block/paper/paper_fall"
+        "name": "cubliminal:block/computer/computer_cracking_1"
+      },
+      {
+        "name": "cubliminal:block/computer/computer_cracking_2"
       }
     ],
-    "subtitle": "subtitle.block.paper_fall"
+    "subtitle": "subtitle.block.computer_cracking"
   }
 }

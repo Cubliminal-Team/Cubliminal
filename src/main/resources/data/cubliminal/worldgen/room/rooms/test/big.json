@@ -1,0 +1,7 @@
+{
+  "template": "test:big",
+  "size_x": 2,
+  "size_z": 2,
+  "doors": "e_1",
+  "type": "cubliminal:simple"
+}

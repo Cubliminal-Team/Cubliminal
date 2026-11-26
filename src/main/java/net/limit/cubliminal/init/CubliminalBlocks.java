@@ -182,7 +182,7 @@ public class CubliminalBlocks implements Initer {
 
 	public static final TagKey<Block> FLOOR_PALETTE = of("floor_palette");
 
-	public static final BlockSoundGroup PAPER = new BlockSoundGroup(1.0f, 1.0f, CubliminalSounds.PAPER_BREAK, CubliminalSounds.PAPER_STEP, CubliminalSounds.PAPER_PLACE, CubliminalSounds.PAPER_HIT, CubliminalSounds.PAPER_FALL);
+	public static final BlockSoundGroup PAPER = new BlockSoundGroup(1.0f, 1.0f, CubliminalSounds.PAPER_CRUMPLE, CubliminalSounds.PAPER_PLACE, CubliminalSounds.PAPER_PLACE, CubliminalSounds.PAPER_CRUMPLE, CubliminalSounds.PAPER_CRUMPLE);
 
 	//region Blocks
 	public static final Block YELLOW_WALLPAPERS = register("yellow_wallpapers", Block::new,
@@ -385,7 +385,6 @@ public class CubliminalBlocks implements Initer {
 					.sounds(PAPER)
 					.nonOpaque()
 					.noCollision()
-					.noBlockBreakParticles()
 					.pistonBehavior(PistonBehavior.DESTROY));
 
 	public static final Block WRITTEN_DOCUMENT = register("written_document", WrittenDocumentBlock::new,
@@ -395,7 +394,6 @@ public class CubliminalBlocks implements Initer {
 					.sounds(PAPER)
 					.nonOpaque()
 					.noCollision()
-					.noBlockBreakParticles()
 					.dropsNothing()
 					.pistonBehavior(PistonBehavior.DESTROY),
 			WrittenDocumentItem::new, new Item.Settings().maxCount(16));
@@ -472,16 +470,14 @@ public class CubliminalBlocks implements Initer {
 			.needsAttachment()
 			.voxelShapes(0, 4, 0, 16, 13, 1));
 
-	public static final Block COMPUTER = registerBlock("computer", new RotatableBlock(
+	public static final Block COMPUTER = register("computer", ComputerBlock::new,
 			AbstractBlock.Settings.create()
-					.registryKey(key("computer"))
 					.mapColor(MapColor.PALE_YELLOW)
 					.strength(4, 5)
 					.sounds(BlockSoundGroup.GLASS)
-					.nonOpaque()
+					.ticksRandomly()
 					.pistonBehavior(PistonBehavior.BLOCK)
-					.requiresTool())
-			.voxelShapes(2, 0, 2, 14, 14, 14));
+					.requiresTool());
 
 	public static final Block SINK = register("sink", SinkBlock::new,
 			AbstractBlock.Settings.create()

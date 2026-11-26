@@ -33,5 +33,5 @@
   "size_x": 1,
   "size_z": 1,
   "padding": 1,
-  "padding_type": "below"
+  "padding_type": "above"
 }

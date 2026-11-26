@@ -5,7 +5,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.limit.cubliminal.init.CubliminalStructures;
 import net.limit.cubliminal.level.Level;
-import net.limit.cubliminal.world.chunk.BackroomsLevel;
+import net.limit.cubliminal.world.chunk.BackroomsChunkGenerator;
 import net.minecraft.block.Block;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.entry.RegistryEntry;
@@ -66,7 +66,7 @@ public class GridAlignedStructure extends Structure {
 
     @Override
     protected Optional<StructurePosition> getStructurePosition(Context context) {
-        if (context.chunkGenerator() instanceof BackroomsLevel generator) {
+        if (context.chunkGenerator() instanceof BackroomsChunkGenerator generator) {
             Level level = generator.getLevel();
             BlockPos candidate = getBlockPos(context, this.dimensionPadding, level);
             return GridAlignedStructureGenerator.generate(
