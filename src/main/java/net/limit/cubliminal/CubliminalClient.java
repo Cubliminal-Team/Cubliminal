@@ -64,7 +64,8 @@ public class CubliminalClient implements ClientModInitializer {
 				CubliminalBlocks.EXIT_SIGN,
 				CubliminalBlocks.EXIT_SIGN_2,
 				CubliminalBlocks.CONTROL_BOX,
-				CubliminalBlocks.BLOCK_WITH_SOCKET
+				CubliminalBlocks.BLOCK_WITH_SOCKET,
+				CubliminalBlocks.COMPUTER
 		);
 
 		BlockEntityRendererFactories.register(CubliminalBlockEntities.THE_LOBBY_GATEWAY_BLOCK_ENTITY, ManilaGatewayRenderer::new);

@@ -6,14 +6,6 @@ import net.ludocrypt.limlib.api.world.LimlibHelper;
 import net.ludocrypt.limlib.api.world.NbtGroup;
 import net.ludocrypt.limlib.api.world.NbtPlacerUtil;
 import net.ludocrypt.limlib.api.world.chunk.AbstractNbtChunkGenerator;
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.entity.BlockEntity;
-import net.minecraft.block.entity.LootableContainerBlockEntity;
-import net.minecraft.loot.LootTable;
-import net.minecraft.nbt.NbtCompound;
-import net.minecraft.registry.RegistryKey;
-import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.resource.ResourceManager;
 import net.minecraft.util.Identifier;
@@ -30,7 +22,6 @@ import net.minecraft.world.chunk.ChunkGenerationContext;
 import net.minecraft.world.gen.noise.NoiseConfig;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Function;
 
@@ -60,33 +51,6 @@ public abstract class BackroomsChunkGenerator extends AbstractNbtChunkGenerator 
     public CompletableFuture<Chunk> populateNoise(ChunkRegion region, ChunkGenerationContext context,
                                                   BoundedRegionArray<AbstractChunkHolder> chunks, Chunk chunk) {
         return CompletableFuture.completedFuture(chunk);
-    }
-
-    @Override
-    protected void modifyStructure(ChunkRegion region, BlockPos pos, BlockState state, Optional<NbtCompound> blockEntityNbt, int update) {
-        if (state.hasBlockEntity() && blockEntityNbt.isPresent()) {
-            region.setBlockState(pos, state, update, Block.NOTIFY_LISTENERS);
-            BlockEntity blockEntity = region.getBlockEntity(pos);
-            if (blockEntity != null && state.isOf(blockEntity.getCachedState().getBlock())) {
-                this.readBlockEntityNbt(blockEntity, blockEntityNbt.get(), region.getRegistryManager());
-                if (blockEntity instanceof LootableContainerBlockEntity lootTable) {
-                    lootTable.setLootTable(this.getContainerLootTable(lootTable), region.getSeed() + LimlibHelper.blockSeed(pos));
-                }
-            }
-        } else {
-            Chunk chunk = region.getChunk(pos);
-            chunk.setBlockState(pos, state, false);
-        }
-    }
-
-    @Override
-    protected RegistryKey<LootTable> getContainerLootTable(LootableContainerBlockEntity container) {
-        return container.getLootTable();
-    }
-
-    @Override
-    protected void readBlockEntityNbt(BlockEntity blockEntity, NbtCompound blockEntityNbt, RegistryWrapper.WrapperLookup lookup) {
-        blockEntity.read(blockEntityNbt, lookup);
     }
 
     @Override

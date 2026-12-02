@@ -9,3 +9,7 @@ accessible method net/minecraft/client/particle/BlockLeakParticle$Dripping <init
 accessible method net/minecraft/client/particle/BlockLeakParticle$ContinuousFalling <init> (Lnet/minecraft/client/world/ClientWorld;DDDLnet/minecraft/fluid/Fluid;Lnet/minecraft/particle/ParticleEffect;)V
 accessible method net/minecraft/client/particle/BlockLeakParticle$Landing <init> (Lnet/minecraft/client/world/ClientWorld;DDDLnet/minecraft/fluid/Fluid;)V
 accessible method net/minecraft/client/particle/BlockLeakParticle$FallingHoney <init> (Lnet/minecraft/client/world/ClientWorld;DDDLnet/minecraft/fluid/Fluid;Lnet/minecraft/particle/ParticleEffect;)V
+
+accessible class net/minecraft/registry/RegistryLoader$RegistryLoadable
+accessible class net/minecraft/registry/Registries$Initializer
+accessible method net/minecraft/entity/decoration/AbstractDecorationEntity setFacing (Lnet/minecraft/util/math/Direction;)V

@@ -476,6 +476,7 @@ public class CubliminalBlocks implements Initer {
 					.strength(4, 5)
 					.sounds(BlockSoundGroup.GLASS)
 					.ticksRandomly()
+					.luminance(ComputerBlock::getLuminance)
 					.pistonBehavior(PistonBehavior.BLOCK)
 					.requiresTool());
 

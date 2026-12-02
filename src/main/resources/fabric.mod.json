@@ -5,7 +5,8 @@
     "name": "Cubliminal",
     "description": "If you're not careful and you noclip out of reality in the wrong areas, you'll end up in the Backrooms, where it's nothing but the stink of old moist carpet, the madness of mono-yellow, the endless background noise of fluorescent lights at maximum hum-buzz, and approximately six hundred million square miles of randomly segmented empty rooms to be trapped in. God save you if you hear something wandering around nearby, because it sure as hell has heard you.",
     "authors": [
-        "The Cubliminal Team"
+        "The Cubliminal Team",
+        "LudoCrypt (author of Limlib)"
     ],
     "contact": {
         "homepage": "https://modrinth.com/mod/cubliminal-mod",
@@ -55,7 +56,9 @@
         ]
     },
     "mixins": [
-        "cubliminal.mixins.json"
+        "cubliminal.mixins.json",
+        "limlib.mixins.json",
+        "limlib.debug.mixins.json"
     ],
     "depends": {
         "fabricloader": ">=0.16.14",

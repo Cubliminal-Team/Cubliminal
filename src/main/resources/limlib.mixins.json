@@ -1,0 +1,31 @@
+{
+  "required": true,
+  "package": "net.ludocrypt.limlib.impl.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BootstrapMixin",
+    "BuiltinDimensionTypesMixin",
+    "ChunkGeneratingMixin",
+    "GeneratorTypeAccessor",
+    "RegistriesAccessor",
+    "RegistryLoaderMixin",
+    "ServerPlayerEntityMixin",
+    "TagGroupLoaderMixin",
+    "WorldDimensionsMixin"
+  ],
+  "client": [
+    "client.BackgroundRendererMixin",
+    "client.ClientWorldMixin",
+    "client.DimensionVisualEffectsMixin",
+    "client.GameRendererMixin",
+    "client.IntegratedServerLoaderMixin",
+    "client.MinecraftClientMixin",
+    "client.SoundSystemMixin",
+    "client.SourceMixin",
+    "client.WorldRendererAfterMixin",
+    "client.WorldRendererBeforeMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+	}
+}

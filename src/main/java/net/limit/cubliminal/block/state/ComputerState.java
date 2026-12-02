@@ -3,20 +3,18 @@ package net.limit.cubliminal.block.state;
 import net.minecraft.util.StringIdentifiable;
 
 public enum ComputerState implements StringIdentifiable {
-    ON("on", true),
-    OFF("off", false),
-    DETERIORATED("deteriorated", false),
-    BROKEN("broken", false);
+    ON("on"),
+    OFF("off"),
+    DAMAGED("damaged"),
+    DESTROYED("destroyed");
 
     final String name;
-    final boolean powered;
-    ComputerState(String name, boolean powered) {
+    ComputerState(String name) {
         this.name = name;
-        this.powered = powered;
     }
 
     public boolean isPowered() {
-        return powered;
+        return this == ON;
     }
 
     @Override

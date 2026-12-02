@@ -3,7 +3,7 @@
   "rooms": [
     {
       "name": "habitable_zone_corridors/tent_small",
-      "weight": 0.25
+      "weight": 0.4
     },
     {
       "name": "habitable_zone_corridors/office_small",

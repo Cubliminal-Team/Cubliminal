@@ -73,7 +73,7 @@ public class LevelOneChunkGenerator extends BackroomsChunkGenerator {
 				.with("parking", 1, 10)
 				.with("ramp", "n_1", "n_2", "n_3", "s_1", "s_2", "s_3", "w_1", "w_2", "w_3", "e_1", "e_2", "e_3")
 				.with("entrance")
-				.with("room", "room_1_0", "room_2_0", "room_2_1", "room_3_0", "room_3_1", "small", "medium", "pk_0", "pk_1", "pk_2", "pk_3", "shroomlight")
+				.with("room", "room_1_0", "room_2_0", "room_2_1", "room_3_0", "room_3_1", "small", "medium", "pk_0", "pk_1", "pk_2", "pk_3", "test/entity_test")
 				.with("connection", "test_connection_0", "test_connection_1", "corridor_connection_1_0", "corridor_connection_1_1")
 				.with("c_n_i", 1, 15)
 				.with("c_n_l", 1, 15)
@@ -119,7 +119,6 @@ public class LevelOneChunkGenerator extends BackroomsChunkGenerator {
 
 	@Override
 	public void buildSurface(ChunkRegion region, StructureAccessor structureManager, NoiseConfig randomState, Chunk chunk) {
-		if (true) return;
 		BlockPos startPos = chunk.getPos().getStartPos();
 		int startX = startPos.getX();
 		int startY = startPos.getY();

@@ -1,0 +1,6 @@
+{
+  "parent": "cubliminal:block/computer/base",
+  "textures": {
+    "computer": "cubliminal:block/computer/intact"
+  }
+}

@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "net.ludocrypt.limlib.impl.debug.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"WorldDimensionsMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

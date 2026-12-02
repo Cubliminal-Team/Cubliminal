@@ -92,6 +92,10 @@ public class ComputerBlock extends HorizontalFacingBlock {
         };
     }
 
+    public static int getLuminance(BlockState state) {
+        return state.get(COMPUTER_STATE).isPowered() ? 3 : 0;
+    }
+
     @Override
     protected void onBlockBreakStart(BlockState state, World world, BlockPos pos, PlayerEntity player) {
         super.onBlockBreakStart(state, world, pos, player);
@@ -110,10 +114,10 @@ public class ComputerBlock extends HorizontalFacingBlock {
 
     protected void updateComputer(World world, BlockState state, BlockPos pos) {
         ComputerState computerState = state.get(COMPUTER_STATE);
-        if (computerState != ComputerState.BROKEN && world.getRandom().nextFloat() < 0.15f) {
-            world.setBlockState(pos, state.with(COMPUTER_STATE, computerState == ComputerState.DETERIORATED
-                    ? ComputerState.BROKEN
-                    : ComputerState.DETERIORATED
+        if (computerState != ComputerState.DESTROYED && world.getRandom().nextFloat() < 0.15f) {
+            world.setBlockState(pos, state.with(COMPUTER_STATE, computerState == ComputerState.DAMAGED
+                    ? ComputerState.DESTROYED
+                    : ComputerState.DAMAGED
             ));
             this.spawnBreakParticles(world, null, pos, state);
             world.playSound(null, pos, SoundEvents.BLOCK_GLASS_BREAK, SoundCategory.BLOCKS);
@@ -151,7 +155,7 @@ public class ComputerBlock extends HorizontalFacingBlock {
     }
 
     private boolean hasPlayerNearby(BlockPos pos, ServerWorld world) {
-        return !world.getPlayers(player -> player.squaredDistanceTo(pos.toCenterPos()) < 4).isEmpty();
+        return !world.getPlayers(player -> player.squaredDistanceTo(pos.toCenterPos()) < 9).isEmpty();
     }
 
     @Override

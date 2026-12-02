@@ -1,18 +1,63 @@
 {
   "variants": {
     "facing=west,computer_state=off": {
-      "model": "cubliminal:block/computer",
+      "model": "cubliminal:block/computer/off",
       "y": -90
     },
     "facing=north,computer_state=off": {
-      "model": "cubliminal:block/computer"
+      "model": "cubliminal:block/computer/off"
     },
     "facing=south,computer_state=off": {
-      "model": "cubliminal:block/computer",
+      "model": "cubliminal:block/computer/off",
       "y": 180
     },
     "facing=east,computer_state=off": {
-      "model": "cubliminal:block/computer",
+      "model": "cubliminal:block/computer/off",
+      "y": 90
+    },
+    "facing=west,computer_state=on": {
+      "model": "cubliminal:block/computer/on",
+      "y": -90
+    },
+    "facing=north,computer_state=on": {
+      "model": "cubliminal:block/computer/on"
+    },
+    "facing=south,computer_state=on": {
+      "model": "cubliminal:block/computer/on",
+      "y": 180
+    },
+    "facing=east,computer_state=on": {
+      "model": "cubliminal:block/computer/on",
+      "y": 90
+    },
+    "facing=west,computer_state=damaged": {
+      "model": "cubliminal:block/computer/damaged",
+      "y": -90
+    },
+    "facing=north,computer_state=damaged": {
+      "model": "cubliminal:block/computer/damaged"
+    },
+    "facing=south,computer_state=damaged": {
+      "model": "cubliminal:block/computer/damaged",
+      "y": 180
+    },
+    "facing=east,computer_state=damaged": {
+      "model": "cubliminal:block/computer/damaged",
+      "y": 90
+    },
+    "facing=west,computer_state=destroyed": {
+      "model": "cubliminal:block/computer/destroyed",
+      "y": -90
+    },
+    "facing=north,computer_state=destroyed": {
+      "model": "cubliminal:block/computer/destroyed"
+    },
+    "facing=south,computer_state=destroyed": {
+      "model": "cubliminal:block/computer/destroyed",
+      "y": 180
+    },
+    "facing=east,computer_state=destroyed": {
+      "model": "cubliminal:block/computer/destroyed",
       "y": 90
     }
   }
