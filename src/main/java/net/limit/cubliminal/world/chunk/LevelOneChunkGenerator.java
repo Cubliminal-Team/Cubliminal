@@ -82,7 +82,7 @@ public class LevelOneChunkGenerator extends BackroomsChunkGenerator {
 				.with("c_n_n", 1, 15)
 				.with("empty", "empty")
 				.with("marker", "outskirt", "placement_attempt", "dummy", "empty")
-				.with("room/corridors", "bookshelf_0", "bookshelf_1", "bookshelf_2", "tent_cauldrons", "tent_cyan", "tent_gray", "tent_smoker", "office_0")
+				.with("room/corridors", "bookshelf_0", "bookshelf_1", "bookshelf_2", "tent_cauldrons", "tent_cyan", "tent_gray", "tent_smoker", "computer_room_0", "computer_room_1", "computer_room_2", "computer_room_3")
 				.with("test", "big", "medium", "small")
 				.build();
 	}

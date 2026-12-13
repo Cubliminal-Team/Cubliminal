@@ -6,7 +6,11 @@
       "weight": 0.4
     },
     {
-      "name": "habitable_zone_corridors/office_small",
+      "name": "habitable_zone_corridors/computer_room",
+      "weight": 0.25
+    },
+    {
+      "name": "habitable_zone_corridors/bookshelf",
       "weight": 0.25
     }
   ]

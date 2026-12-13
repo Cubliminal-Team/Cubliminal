@@ -105,6 +105,8 @@ public class CubliminalItemGroups implements Initer {
                         entries.add(CubliminalItems.NAILED_BAT);
                         entries.add(CubliminalItems.SILVER_INGOT);
                         entries.add(CubliminalItems.PLASTIC_SCRAP);
+                        entries.add(CubliminalItems.CHOCOLATE_BAR);
+                        entries.add(CubliminalItems.CANDY);
                         entries.add(CubliminalBlocks.FLUX_CAPACITOR);
                         entries.add(CubliminalItems.SMILER_SPAWN_EGG);
                     }).build());

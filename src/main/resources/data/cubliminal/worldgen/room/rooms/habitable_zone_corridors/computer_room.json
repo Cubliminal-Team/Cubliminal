@@ -8,7 +8,10 @@
       "size_x": 1,
       "size_z": 1,
       "templates": {
-        "room:test/entity_test": 1.0
+        "room:corridors/computer_room_2": 1.0,
+        "room:corridors/computer_room_1": 1.0,
+        "room:corridors/computer_room_3": 1.0,
+        "room:corridors/computer_room_0": 1.0
       }
     }
   ],

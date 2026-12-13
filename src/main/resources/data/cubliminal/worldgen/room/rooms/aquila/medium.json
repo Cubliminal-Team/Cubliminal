@@ -1,7 +1,0 @@
-{
-  "type": "cubliminal:simple",
-  "template": "room:medium",
-  "size_x": 2,
-  "size_z": 3,
-  "doors": "n_0_1:e_0_0_1:s_0_1"
-}

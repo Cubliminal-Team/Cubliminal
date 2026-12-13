@@ -23,6 +23,10 @@ public class CubliminalItems implements Initer {
 
     public static final Item PLASTIC_SCRAP = register("plastic_scrap", Item::new, new Item.Settings());
 
+    public static final Item CHOCOLATE_BAR = register("chocolate_bar", Item::new, new Item.Settings().food(CubliminalFoodComponents.CHOCOLATE_BAR));
+
+    public static final Item CANDY = register("candy", Item::new, new Item.Settings().food(CubliminalFoodComponents.CANDY, CubliminalFoodComponents.CANDY_COMPONENT));
+
     public static final Item NAILED_BAT = registerTool("nailed_bat", SwordItem::new,
             ToolMaterial.IRON,
             1.0f + ToolMaterial.IRON.attackDamageBonus(),
