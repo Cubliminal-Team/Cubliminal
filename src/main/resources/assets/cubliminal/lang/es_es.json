@@ -151,6 +151,7 @@
   "gui.cubliminal.use": "Usar",
   "gui.cubliminal.refresh": "Actualizar",
   "container.wooden_crate": "Caja de madera",
+  "container.iron_box": "Caja de metal",
   "item.cubliminal.room_creator_tool.set_corner": "Esquina %s seleccionada",
   "key.category.cubliminal": "Cubliminal",
   "key.cubliminal.open_room_creator_menu": "Abrir Menú de Creación de Habitaciones",

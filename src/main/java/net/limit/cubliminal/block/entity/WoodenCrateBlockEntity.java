@@ -10,7 +10,6 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.screen.Generic3x3ContainerScreenHandler;
-import net.minecraft.screen.GenericContainerScreenHandler;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.text.Text;
 import net.minecraft.util.collection.DefaultedList;
@@ -51,7 +50,7 @@ public class WoodenCrateBlockEntity extends LootableContainerBlockEntity {
 
     @Override
     public int size() {
-        return INVENTORY_SIZE;
+        return this.inventory.size();
     }
 
     protected void readNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {

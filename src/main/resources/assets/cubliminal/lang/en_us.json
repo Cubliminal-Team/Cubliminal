@@ -161,6 +161,7 @@
   "gui.cubliminal.padding_type.below": "Below",
   "gui.cubliminal.padding_type.above_and_below": "Above & Below",
   "container.wooden_crate": "Wooden Crate",
+  "container.iron_box": "Iron Box",
   "item.cubliminal.room_creator_tool.set_corner": "Selected corner %s",
   "key.category.cubliminal": "Cubliminal",
   "key.cubliminal.open_room_creator_menu": "Open Room Creator Menu"

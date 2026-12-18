@@ -7,7 +7,6 @@ import net.limit.cubliminal.init.CubliminalBlocks;
 import net.minecraft.block.*;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.item.AxeItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.PickaxeItem;
@@ -52,28 +51,16 @@ public class WoodenCrateBlock extends BlockWithEntity implements BlackoutListene
 
     @Override
     protected ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit) {
-        if (!world.isClient) {
-            // Gets OPENED property state.
-            boolean opened = state.get(OPENED);
-            // Checks to see if it's opened or if player is in creative.
-            // Otherwise, player will need to use specific tools to open the crate.
-            if (opened || player.isCreative()) {
-                // Gets the block entity.
+        if (!world.isClient()) {
+            if (state.get(OPENED) || player.isCreative()) {
                 BlockEntity blockEntity = world.getBlockEntity(pos);
-                // Checks to see if the block entity is an instance of the wooden crate block entity.
                 if (blockEntity instanceof WoodenCrateBlockEntity woodenCrateBlockEntity) {
-                    // Opens 3x3 inventory.
                     player.openHandledScreen(woodenCrateBlockEntity);
                 }
             } else {
-                // Gets the player's inventory.
-                PlayerInventory playerInventory = player.getInventory();
-                // Gets the current selected slot.
-                ItemStack selected = playerInventory.main.get(playerInventory.selectedSlot);
-                // Checks to see if the current selected item is an Axe or Pickaxe.
-                if (selected.getItem() instanceof AxeItem || selected.getItem() instanceof PickaxeItem){
+                ItemStack selected = player.getActiveItem();
+                if (selected.getItem() instanceof AxeItem || selected.getItem() instanceof PickaxeItem) {
                     world.playSound(null, pos, SoundEvents.BLOCK_BAMBOO_BREAK, SoundCategory.BLOCKS, 1.0f, 1.0f);
-                    // Sets the blockstate to opened.
                     world.setBlockState(pos, state.with(OPENED, true));
                     // Damage the pickaxe/axe upon use.
                     selected.damage(10, player);

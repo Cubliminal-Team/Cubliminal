@@ -661,6 +661,8 @@ public class CubliminalBlocks implements Initer {
 
 	public static final Block WOODEN_CRATE = register("wooden_crate", WoodenCrateBlock::new, AbstractBlock.Settings.copy(Blocks.BARREL));
 
+	public static final Block IRON_BOX = register("iron_box", IronBoxBlock::new, AbstractBlock.Settings.copy(Blocks.IRON_BLOCK));
+
 	public static final Block CONTROL_BOX = registerBlock("control_box", new ControlBoxBlock(
 			AbstractBlock.Settings.create()
 					.registryKey(key("control_box"))

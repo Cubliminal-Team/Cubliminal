@@ -3,6 +3,7 @@ package net.limit.cubliminal.init;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.limit.cubliminal.Cubliminal;
 import net.limit.cubliminal.Initer;
+import net.limit.cubliminal.block.custom.IronBoxBlock;
 import net.limit.cubliminal.block.entity.*;
 import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.registry.Registries;
@@ -34,5 +35,8 @@ public class CubliminalBlockEntities implements Initer {
 
 	public static final BlockEntityType<WoodenCrateBlockEntity> WOODEN_CRATE_BLOCK_ENTITY =
 			register("wooden_crate", FabricBlockEntityTypeBuilder.create(WoodenCrateBlockEntity::new, CubliminalBlocks.WOODEN_CRATE).build());
+
+	public static final BlockEntityType<IronBoxBlockEntity> IRON_BOX_BLOCK_ENTITY =
+			register("iron_box", FabricBlockEntityTypeBuilder.create(IronBoxBlockEntity::new, CubliminalBlocks.IRON_BOX).build());
 
 }
