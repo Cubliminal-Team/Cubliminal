@@ -1,3 +1,5 @@
+// Credit: ImBanana
+
 package net.limit.cubliminal.entity.hostile;
 
 import net.minecraft.entity.EntityType;

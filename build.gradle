@@ -104,6 +104,8 @@ repositories.configureEach { repo ->
 	}
 }
 
+
+// Credit: Starman
 import groovy.json.JsonSlurper
 import groovy.json.JsonOutput
 

@@ -1,3 +1,5 @@
+// Credit: Starman
+
 package net.limit.cubliminal;
 
 import net.fabricmc.loader.api.FabricLoader;

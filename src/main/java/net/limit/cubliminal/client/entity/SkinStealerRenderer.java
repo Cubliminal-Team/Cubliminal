@@ -1,3 +1,5 @@
+// Credit: ImBanana
+
 package net.limit.cubliminal.client.entity;
 
 import net.limit.cubliminal.Cubliminal;
