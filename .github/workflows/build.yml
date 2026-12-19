@@ -36,7 +36,7 @@ jobs:
           name: Artifacts
           path: build/libs/
       - name: Notify Discord
-        if: success()
+        if: success() && github.ref == 'refs/heads/master'
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
         run: |
