@@ -13,6 +13,6 @@ public enum DoubleType implements StringIdentifiable {
 
     @Override
     public String asString() {
-        return "";
+        return this.asString;
     }
 }
