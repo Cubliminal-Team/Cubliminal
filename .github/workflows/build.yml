@@ -39,7 +39,8 @@ jobs:
         if: success() && github.ref == 'refs/heads/master'
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          DISCORD_TESTER_ROLE_ID: "1549845202687230043"
         run: |
           curl -H "Content-Type: application/json" \
-               -d "{\"content\":\"🔨 **New Minecraft mod build!**\nCommit: \`${GITHUB_SHA::7}\`\nDownload: https://github.com/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}\"}" \
+               -d "{\"content\":\"🔨 **New Minecraft mod build!**\n<@&${DISCORD_TESTER_ROLE_ID}>\nCommit: \`${GITHUB_SHA::7}\`\nDownload: https://github.com/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}\"}" \
                "$DISCORD_WEBHOOK"
